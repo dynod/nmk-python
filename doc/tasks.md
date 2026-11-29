@@ -29,8 +29,8 @@ The builder is called with the following parameters mapping:
 | version | **{ref}`${pythonVersion}<pythonVersion>`** |
 
 ```{note}
-*<span style="color:orange">Behavior changed in version 1.7.0</span>*<br>
-In former versions, this task was only triggered if {ref}`${pythonSrcFiles}<pythonSrcFiles>` were found.
+* *<span style="color:orange">Behavior changed in version 1.7.0</span>*: In former versions, this task was only triggered if {ref}`${pythonSrcFiles}<pythonSrcFiles>` were found.
+* *<span style="color:orange">Behavior changed in version 2.1.0</span>*: The task sets [${venvrequirementsupdated}](https://nmk-base.readthedocs.io/en/stable/config.html#venvrequirementsupdated) item to `true` if version actually changed since the last build, to trigger venv sync.
 ```
 
 ---
@@ -56,8 +56,8 @@ The builder is called with the following parameters mapping:
 | plugin_name    | "nmk-python"                                                         |
 
 ```{note}
-*<span style="color:orange">Behavior changed in version 1.7.0</span>*<br>
-In former versions, this task was only triggered if {ref}`${pythonSrcFiles}<pythonSrcFiles>` were found.
+* *<span style="color:orange">Behavior changed in version 1.7.0</span>*: In former versions, this task was only triggered if {ref}`${pythonSrcFiles}<pythonSrcFiles>` were found.
+* *<span style="color:orange">Behavior changed in version 2.1.0</span>*: The task sets [${venvrequirementsupdated}](https://nmk-base.readthedocs.io/en/stable/config.html#venvrequirementsupdated) item to `true` if projet file content actually changed since the last build, to trigger venv sync.
 ```
 
 ---

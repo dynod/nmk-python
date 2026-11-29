@@ -32,3 +32,4 @@ tasks:
       fragment_files: ${pythonProjectFileFragments}
       items: ${pythonProjectFileItems}
       plugin_name: nmk-python
+      file_updated_info: venvRequirementsUpdated

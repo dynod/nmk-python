@@ -8,6 +8,12 @@ Only interface and important behavior changes are listed here.
 The fully detailed changelog is also available on [Github](https://github.com/dynod/nmk-python/releases)
 ```
 
+## Release 2.1
+
+### Tasks updates
+
+- Both **{ref}`py.version<py.version>`** and **{ref}`py.project<py.project>`** now set the [${venvrequirementsupdated}](https://nmk-base.readthedocs.io/en/stable/config.html#venvrequirementsupdated) item to `true`, to trigger the venv sync only if relevant changes were detected in version or project file content.
+
 ## Release 2.0
 
 ### Supported python versions

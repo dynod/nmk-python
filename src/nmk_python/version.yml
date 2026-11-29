@@ -31,7 +31,7 @@ tasks:
     output: ${pythonVersionStamp}
     params:
       version: ${pythonVersion}
-    silent: true
+      file_updated_info: venvRequirementsUpdated
     builder: nmk_python.version.PythonVersionRefresh
     deps:
       - git.version

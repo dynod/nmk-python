@@ -5,8 +5,8 @@ Python version handling
 import platform
 from typing import cast
 
-from nmk.model.builder import NmkTaskBuilder
 from nmk.model.resolver import NmkListConfigResolver, NmkStrConfigResolver
+from nmk_base.common import TemplateBuilder
 from setuptools_scm import get_version
 
 
@@ -23,18 +23,27 @@ class PythonVersionResolver(NmkStrConfigResolver):
         return get_version(root=root, version_scheme=version_scheme, local_scheme=local_scheme, fallback_version=fallback_version)
 
 
-class PythonVersionRefresh(NmkTaskBuilder):
+class PythonVersionRefresh(TemplateBuilder):
     """
     Python version builder
     """
 
-    def build(self, version: str):  # type: ignore
+    def build(self, version: str, file_updated_info: str | None = None):  # type: ignore
         """
         Simple python version dump
+
+        :param version: version to dump
+        :param file_updated_info: optional file updated info to be used for build cache invalidation
         """
-        self.logger.info(self.task.emoji, self.task.description)  # type: ignore
+        # Get previous content
+        previous_content = self.read_content(self.main_output, None, needs_update_info=file_updated_info is not None)
+
+        # Update version
         with self.main_output.open("w") as f:
             f.write(version)
+
+        # Compare content
+        self.set_update_info(file_updated_info, updated=(version != previous_content))
 
 
 class PythonSupportedVersionsResolver(NmkListConfigResolver):
