@@ -1,19 +1,22 @@
-[tool.ruff]
-line-length = {{ pythonLineLength }}
+{% if pythonSrcFiles %}
+    {# Only for python package #}
+    [tool.ruff]
+    line-length = {{ pythonLineLength }}
 
-[tool.ruff.lint]
-select = [
-    # pycodestyle
-    "E",
-    # Pyflakes
-    "F",
-    # pyupgrade
-    "UP",
-    # flake8-bugbear
-    "B",
-    # flake8-simplify
-    "SIM",
-    # isort
-    "I",
-]
-ignore = [{% for rule in pythonIgnoredRules %}{% if loop.index > 1 %},{% endif %}"{{rule}}"{% endfor %}]
+    [tool.ruff.lint]
+    select = [
+        # pycodestyle
+        "E",
+        # Pyflakes
+        "F",
+        # pyupgrade
+        "UP",
+        # flake8-bugbear
+        "B",
+        # flake8-simplify
+        "SIM",
+        # isort
+        "I",
+    ]
+    ignore = [{% for rule in pythonIgnoredRules %}{% if loop.index > 1 %},{% endif %}"{{rule}}"{% endfor %}]
+{% endif %}

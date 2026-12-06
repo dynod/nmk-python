@@ -7,7 +7,8 @@ from pytest_multilog import TestHelper
 
 
 class TestTemplate(TestHelper):
-    def test_template(self, monkeypatch: pytest.MonkeyPatch):
+    @pytest.fixture(autouse=True)
+    def template_context(self, monkeypatch: pytest.MonkeyPatch):
         # Fake a "no CI" environment
         monkeypatch.delenv("CI", raising=False)
 
@@ -21,6 +22,7 @@ class TestTemplate(TestHelper):
 
         monkeypatch.setattr(subprocess, "run", filter_git_command)
 
+    def test_template(self, monkeypatch: pytest.MonkeyPatch):
         # Prepare a project with uvx backend
         assert (
             buildenv(
@@ -37,5 +39,37 @@ class TestTemplate(TestHelper):
             == 0
         )
 
-        # Check pyproject file is generated
-        assert (self.test_folder / "pyproject.toml").is_file()
+        # Check files are generated
+        for file in [
+            "pyproject.toml",
+            "src/template__template_template/__init__.py",  # FIXME Kind of a bug in camel_to_kebab in nmk-base
+            "src/template__template_template/sample.py",
+            "src/tests/__init__.py",
+            "src/tests/test_sample.py",
+        ]:
+            assert (self.test_folder / file).is_file()
+
+    def test_script_template(self, monkeypatch: pytest.MonkeyPatch):
+        # Prepare a project with uvx backend
+        assert (
+            buildenv(
+                [
+                    "install",
+                    "--template",
+                    "nmk.python.script",
+                    "-p",
+                    str(self.test_folder),
+                    "--add",
+                    "ruff",
+                ]
+            )
+            == 0
+        )
+
+        # Check files are generated
+        for file in [
+            "pyproject.toml",
+            "main.py",
+        ]:
+            assert (self.test_folder / file).is_file()
+        assert not (self.test_folder / "src").is_dir()

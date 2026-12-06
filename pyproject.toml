@@ -56,6 +56,8 @@ Issues = "https://github.com/dynod/nmk/issues?q=is%3Aopen+is%3Aissue+label%3Aplu
 
 [project.entry-points.buildenv_template]
 "nmk.python" = "nmk_python._buildenv.template:NmkPythonProjectTemplate"
+"nmk.python.lib" = "nmk_python._buildenv.template:NmkPythonLibProjectTemplate"
+"nmk.python.script" = "nmk_python._buildenv.template:NmkPythonScriptProjectTemplate"
 
 [dependency-groups]
 dev = [
