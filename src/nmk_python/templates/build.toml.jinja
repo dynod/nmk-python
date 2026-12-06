@@ -1,10 +1,17 @@
-[build-system]
-requires = ["{% if pythonUseUvBuildBackend %}uv_build>=0.9.18,<0.10.0{% else %}setuptools", "setuptools_scm", "wheel{% endif %}"]
-build-backend = "{% if pythonUseUvBuildBackend %}uv_build{% else %}setuptools.build_meta{% endif %}"
+{% if pythonSrcFiles %}
+    {# Only for python package #}
+    [build-system]
+    requires = ["{% if pythonUseUvBuildBackend %}uv_build>=0.9.18,<0.10.0{% else %}setuptools", "setuptools_scm", "wheel{% endif %}"]
+    build-backend = "{% if pythonUseUvBuildBackend %}uv_build{% else %}setuptools.build_meta{% endif %}"
+{% endif %}
 
 [project]
 name = "{{ pythonPackage }}"
-{% if pythonUseUvBuildBackend %}version = "0.0.0"{% else %}dynamic = ["version"]{% endif %}
+{% if pythonUseUvBuildBackend or not pythonSrcFiles %}
+    version = "0.0.0"
+{% else %}
+    dynamic = ["version"]
+{% endif %}
 authors = [
     {name="{{ projectAuthor }}"},
 ]
@@ -26,34 +33,40 @@ dev = [{% for req in pythonDevRequirements %}
     "{{ req }}@{{ pythonArchiveRequirements[req] }}",{% endfor %}
 ]
 
-{% if pythonUseUvBuildBackend %}[tool.uv.build-backend]
-module-root = "{{pythonSrcFolders[0]}}"
-wheel-exclude = [{% for module in pythonBuildExcludedModules %}{% if loop.index > 1 %},{% endif %}"{{module}}"{% endfor %}]
+{% if pythonSrcFiles %}
+    {# Only for python package #}
+    {% if pythonUseUvBuildBackend %}
+        {# Only for uv build backend #}
+        [tool.uv.build-backend]
+        module-root = "{{pythonSrcFolders[0]}}"
+        wheel-exclude = [{% for module in pythonBuildExcludedModules %}{% if loop.index > 1 %},{% endif %}"{{module}}"{% endfor %}]
+    {% else %}
+        {# Only for setuptools build backend #}
+        [tool.setuptools.packages.find]
+        where = [{% for path in pythonSrcFolders %}"{{path}}",{% endfor %}]
+        exclude = [{% for module in pythonBuildExcludedModules %}{% if loop.index > 1 %},{% endif %}"{{module}}"{% endfor %}]
+        namespaces = false
 
-{% else %}[tool.setuptools.packages.find]
-where = [{% for path in pythonSrcFolders %}"{{path}}",{% endfor %}]
-exclude = [{% for module in pythonBuildExcludedModules %}{% if loop.index > 1 %},{% endif %}"{{module}}"{% endfor %}]
-namespaces = false
+        [tool.setuptools.package-data]
+        "*" = ["*"]
 
-[tool.setuptools.package-data]
-"*" = ["*"]
+        [tool.setuptools_scm]
+        version_scheme = "{{ pythonVersionScheme }}"
+        local_scheme = "{{ pythonVersionLocalScheme }}"
+        fallback_version = "{{ pythonVersionFallback }}"
+    {% endif %}
 
-[tool.setuptools_scm]
-version_scheme = "{{ pythonVersionScheme }}"
-local_scheme = "{{ pythonVersionLocalScheme }}"
-fallback_version = "{{ pythonVersionFallback }}"
+    [tool.distutils.bdist_wheel]
+    plat-name = "{{ pythonPackagePlatform }}"
 
-{% endif %}[tool.distutils.bdist_wheel]
-plat-name = "{{ pythonPackagePlatform }}"
+    [tool.pyright]
+    include = {{ pythonSrcFolders }}
+    typeCheckingMode = "{{ pythonTypeCheckingMode }}"
+    reportMissingTypeStubs = false
 
-[tool.pyright]
-include = {{ pythonSrcFolders }}
-typeCheckingMode = "{{ pythonTypeCheckingMode }}"
-reportMissingTypeStubs = false{% if not backendUseRequirements %}
-
-[tool.uv]
-cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
-{% if pythonMergedConstraints %}
-constraint-dependencies = {{ pythonMergedConstraints }}
-{% endif %}
+    [tool.uv]
+    cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
+    {% if pythonMergedConstraints %}
+    constraint-dependencies = {{ pythonMergedConstraints }}
+    {% endif %}
 {% endif %}

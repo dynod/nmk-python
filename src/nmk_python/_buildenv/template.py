@@ -8,7 +8,7 @@ _ENV = Environment(loader=PackageLoader("nmk_python"))
 _SRC_PATH = Path("src")
 
 
-class NmkPythonProjectTemplate(NmkBaseProjectTemplate):
+class NmkPythonBaseProjectTemplate(NmkBaseProjectTemplate):
     """
     Template for **nmk-python** plugin project
     """
@@ -23,24 +23,12 @@ class NmkPythonProjectTemplate(NmkBaseProjectTemplate):
         return super().references + [NmkReference("nmk-python!plugin.yml", ["nmk-base!plugin.yml"])]
 
     @property
-    def description(self) -> str:
-        return "python nmk project"
-
-    @property
     def preferred_backend(self):
         return "uv"
 
     @property
     def generated_files(self) -> set[Path]:
-        return super().generated_files | set(
-            [
-                Path("pyproject.toml"),
-                _SRC_PATH / self.python_module_name / "__init__.py",
-                _SRC_PATH / self.python_module_name / "sample.py",
-                _SRC_PATH / "tests" / "__init__.py",
-                _SRC_PATH / "tests" / "test_sample.py",
-            ]
-        )
+        return super().generated_files | set([Path("pyproject.toml")])
 
     @property
     def post_generation_tasks(self) -> list[str]:
@@ -87,14 +75,6 @@ class NmkPythonProjectTemplate(NmkBaseProjectTemplate):
 
         return config_items
 
-    def generate_extra_files(self, renderer: BuildEnvRenderer):
-        # Generate source code templates
-        keywords = {"python_module": self.python_module_name}
-        renderer.render(_ENV, "src/__init__.py.jinja", sub_path=_SRC_PATH / self.python_module_name, keywords=keywords)
-        renderer.render(_ENV, "src/__init__.py.jinja", sub_path=_SRC_PATH / "tests", keywords=keywords)
-        renderer.render(_ENV, "src/sample.py.jinja", sub_path=_SRC_PATH / self.python_module_name, keywords=keywords)
-        renderer.render(_ENV, "src/test_sample.py.jinja", sub_path=_SRC_PATH / "tests", keywords=keywords)
-
     @property
     def config_items(self) -> dict[str, NmkConfigType]:
         items = dict(super().config_items)
@@ -104,3 +84,49 @@ class NmkPythonProjectTemplate(NmkBaseProjectTemplate):
             }
         )
         return items
+
+
+class NmkPythonLibProjectTemplate(NmkPythonBaseProjectTemplate):
+    @property
+    def description(self) -> str:
+        return "python lib nmk project"
+
+    @property
+    def generated_files(self) -> set[Path]:
+        return super().generated_files | set(
+            [
+                _SRC_PATH / self.python_module_name / "__init__.py",
+                _SRC_PATH / self.python_module_name / "sample.py",
+                _SRC_PATH / "tests" / "__init__.py",
+                _SRC_PATH / "tests" / "test_sample.py",
+            ]
+        )
+
+    def generate_extra_files(self, renderer: BuildEnvRenderer):
+        # Generate source code templates
+        keywords = {"python_module": self.python_module_name}
+        renderer.render(_ENV, "src/__init__.py.jinja", sub_path=_SRC_PATH / self.python_module_name, keywords=keywords)
+        renderer.render(_ENV, "src/__init__.py.jinja", sub_path=_SRC_PATH / "tests", keywords=keywords)
+        renderer.render(_ENV, "src/sample.py.jinja", sub_path=_SRC_PATH / self.python_module_name, keywords=keywords)
+        renderer.render(_ENV, "src/test_sample.py.jinja", sub_path=_SRC_PATH / "tests", keywords=keywords)
+
+
+class NmkPythonProjectTemplate(NmkPythonLibProjectTemplate):
+    @property
+    def description(self) -> str:
+        return "python lib nmk project (alias for nmk.python.lib)"
+
+
+class NmkPythonScriptProjectTemplate(NmkPythonBaseProjectTemplate):
+    @property
+    def description(self) -> str:
+        return "python script nmk project"
+
+    @property
+    def generated_files(self) -> set[Path]:
+        return super().generated_files | set([Path("main.py")])
+
+    def generate_extra_files(self, renderer: BuildEnvRenderer):
+        # Generate source code templates
+        keywords = {"project_name": self.project_name}
+        renderer.render(_ENV, "src/main.py.jinja", sub_path=None, keywords=keywords)

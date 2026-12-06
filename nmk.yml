@@ -36,8 +36,10 @@ config:
     project:
       description: Python plugin for nmk build system
       entry-points:
-        buildenv_template: # buildenv >=2 template
+        buildenv_template: # buildenv templates
           nmk.python: nmk_python._buildenv.template:NmkPythonProjectTemplate
+          nmk.python.lib: nmk_python._buildenv.template:NmkPythonLibProjectTemplate
+          nmk.python.script: nmk_python._buildenv.template:NmkPythonScriptProjectTemplate
     tool:
       coverage:
         run:
