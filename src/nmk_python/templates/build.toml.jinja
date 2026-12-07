@@ -7,7 +7,7 @@
 
 [project]
 name = "{{ pythonPackage }}"
-{% if pythonUseUvBuildBackend %}
+{% if pythonUseUvBuildBackend or not pythonSrcFiles %}
     version = "0.0.0"
 {% else %}
     dynamic = ["version"]

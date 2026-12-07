@@ -15,7 +15,7 @@ class PythonVersionResolver(NmkStrConfigResolver):
     Python version resolver
     """
 
-    def get_value(self, name: str, root: str, version_scheme: str, local_scheme: str, fallback_version: str, git_version: str) -> str:  # type: ignore
+    def get_value(self, name: str, root: str, version_scheme: str, local_scheme: str, fallback_version: str) -> str:  # type: ignore
         """
         Delegates to setuptools_scm to get the version from git
 
@@ -24,12 +24,9 @@ class PythonVersionResolver(NmkStrConfigResolver):
         :param version_scheme: version scheme to use
         :param local_scheme: local scheme to use
         :param fallback_version: fallback version to use if no version can be found
-        :param git_version: version from git
         :return: version string
         """
 
-        if git_version.startswith(fallback_version):
-            return fallback_version  # setuptools_scm is unable to get version if there is no tags
         return get_version(root=root, version_scheme=version_scheme, local_scheme=local_scheme, fallback_version=fallback_version)
 
 

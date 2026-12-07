@@ -12,7 +12,6 @@ config:
       version_scheme: ${pythonVersionScheme}
       local_scheme: ${pythonVersionLocalScheme}
       fallback_version: ${pythonVersionFallback}
-      git_version: ${gitVersion}
 
   # Python version stamp file
   pythonVersionStamp: ${outputDir}/.pythonversion
