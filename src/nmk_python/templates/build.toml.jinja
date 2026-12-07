@@ -7,7 +7,7 @@
 
 [project]
 name = "{{ pythonPackage }}"
-{% if pythonUseUvBuildBackend or not pythonSrcFiles %}
+{% if pythonUseUvBuildBackend %}
     version = "0.0.0"
 {% else %}
     dynamic = ["version"]
@@ -63,10 +63,10 @@ dev = [{% for req in pythonDevRequirements %}
     include = {{ pythonSrcFolders }}
     typeCheckingMode = "{{ pythonTypeCheckingMode }}"
     reportMissingTypeStubs = false
+{% endif %}
 
-    [tool.uv]
-    cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
-    {% if pythonMergedConstraints %}
-    constraint-dependencies = {{ pythonMergedConstraints }}
-    {% endif %}
+[tool.uv]
+cache-keys = [{ file = "pyproject.toml" }, { git = { commit = true, tags = true } }]
+{% if pythonMergedConstraints %}
+constraint-dependencies = {{ pythonMergedConstraints }}
 {% endif %}
