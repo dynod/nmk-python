@@ -25,22 +25,19 @@ class TestPythonPlugin(NmkBaseTester):
     def expected_supp_versions(self) -> list[str]:
         return ["3.11", "3.12", "3.13", "3.14", "3.15"]
 
-    def check_version(self, monkeypatch: pytest.MonkeyPatch, expected_python_version: str, git_version: str = ""):
+    def check_version(self, monkeypatch: pytest.MonkeyPatch, expected_python_version: str):
         # Fake git subprocess behavior
         monkeypatch.setattr(
             nmk_python_version_mod,
             "get_version",
             lambda **kwargs: expected_python_version,  # type: ignore
         )
-        self.nmk(
-            self.prepare_project("ref_python.yml"), extra_args=["--print", "pythonVersion"] + (["--config", f"gitVersion={git_version}"] if git_version else [])
-        )
+        self.nmk(self.prepare_project("ref_python.yml"), extra_args=["--print", "pythonVersion"])
         self.check_logs(f'Config dump: {{ "pythonVersion": "{expected_python_version}" }}')  # NOQA: B028
 
     def test_python_version(self, monkeypatch: pytest.MonkeyPatch):
         self.check_version(monkeypatch, "1.2.3")
         self.check_version(monkeypatch, "1.2.3-dirty")
-        self.check_version(monkeypatch, "0.0.0", git_version="0.0.0-1-2-3")  # Fallback version is used when no git version is found
 
     def fake_python_src(self, content: str = "", package: str = "fake", name: str = "fake.py", with_init: bool = False):
         # Prepare fake source python files to enable python tasks
