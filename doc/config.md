@@ -750,7 +750,7 @@ Because of YAML "feature" to consider some values as valid booleans (e.g. unquot
 
 Default options are:
 
-- `"numprocesses": "auto"`: automatically use all available cores to parallelize tests (see [pytest-xdist documentation](https://pytest-xdist.readthedocs.io/en/stable/distribution.html))
+- `"numprocesses": "auto"`: automatically use all available cores to parallelize tests (see [pytest-xdist documentation](https://pytest-xdist.readthedocs.io/en/stable/distribution.html))<br>Note that **psutil** is automatically added to dependencies in order to help **pytest-xdist** to correctly detect the number of physical CPU cores (_<span style="color:green">Added in version 2.2.0</span>_)
 - `"cov-fail-under": 100`: fails if code coverage falls under 100% (see [pytest-cov documentation](https://pytest-cov.readthedocs.io/en/latest/config.html))
 - `"dist": "loadgroup"`: load together tests marked with the same group (see [pytest-xdist documentation](https://pytest-xdist.readthedocs.io/en/stable/distribution.html))
 - `"show-capture": "no"`: don't show captured logs on test failure (see [pytest documentation](https://docs.pytest.org/en/stable/reference/reference.html#cmdoption-show-capture))<br> <br>_<span style="color:green">Added in version 1.6.0</span>_

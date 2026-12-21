@@ -30,6 +30,7 @@ config:
     - pytest-xdist
     - pytest-cov
     - pytest-multilog
+    - psutil
 
   # Extra project data
   pythonProjectFileItems:
