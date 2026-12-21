@@ -33,6 +33,7 @@ dependencies = [
     "pytest-xdist",
     "pytest-cov",
     "pytest-multilog",
+    "psutil",
 ]
 description = "Python plugin for nmk build system"
 

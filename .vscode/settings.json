@@ -63,8 +63,8 @@
     },
     "python.terminal.activateEnvironment": false,
     "cSpell.allowCompoundWords": true,
-    "cSpell.enableFiletypes": [
-        "yaml",
-        "python"
-    ]
+    "cSpell.enabledFileTypes": {
+        "yaml": true,
+        "python": true
+    }
 }

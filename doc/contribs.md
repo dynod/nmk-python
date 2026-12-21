@@ -17,6 +17,7 @@ The **`nmk-plugin`** plugin automatically requires the following python packages
 - [pytest-xdist](https://pypi.org/project/pytest-xdist/)
 - [pytest-cov](https://pypi.org/project/pytest-cov/)
 - [pytest-multilog](https://pypi.org/project/pytest-multilog/)
+- [psutil](https://pypi.org/project/psutil/) -- _<span style="color:green">Added in version 2.2.0</span>_
 
 Moreover, it overrides the [${venvUpdateInput}](https://nmk-base.readthedocs.io/en/stable/config.html#venvupdateinput) item, to condition the venv refresh on the **pyproject.toml** file, rather than on the **requirements.txt** one.
 
