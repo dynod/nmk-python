@@ -46,7 +46,7 @@ jobs:
             - name: Build and tests
               id: build_n_tests
               shell: bash
-              run: ./buildenv.sh run nmk tests
+              run: uv run nmk tests
               continue-on-error: true
             - name: Archive build output
               uses: actions/upload-artifact@v6.0.0
@@ -66,7 +66,7 @@ jobs:
             # Package
             - name: Package
               shell: bash
-              run: ./buildenv.sh run nmk package
+              run: uv run nmk package
             - name: Archive artifacts
               uses: actions/upload-artifact@v6.0.0
               with:
@@ -106,7 +106,7 @@ jobs:
             - name: Set up Python
               run: uv python install 3.11 --default
             - name: Build
-              run: ./buildenv.sh run nmk package
+              run: uv run nmk package
 
             - name: Publish package on pypi.org
               uses: pypa/gh-action-pypi-publish@v1.14.3
