@@ -6,7 +6,7 @@ from abc import abstractmethod
 from pathlib import Path
 from typing import cast
 
-from nmk.model.resolver import NmkListConfigResolver
+from nmk.model.resolver import NmkBoolConfigResolver, NmkListConfigResolver
 
 
 class FilesFinder(NmkListConfigResolver):
@@ -67,3 +67,16 @@ class PythonTestFilesFinder(FilesFinder):
         Python tests source folders
         """
         return [cast(str, self.model.config["pythonTestSources"].value)]
+
+
+class FilesListChecker(NmkBoolConfigResolver):
+    """Check if provided files list is not empty"""
+
+    def get_value(self, name: str, files: list[str]) -> bool:  # type: ignore
+        """
+        Checks if files are found
+
+        :param files: list of found files
+        :return: True if list is not empty
+        """
+        return len(files) > 0

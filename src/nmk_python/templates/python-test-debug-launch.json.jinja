@@ -1,6 +1,6 @@
 {
     "version": "0.2.0",
-    "configurations": [
+    "configurations": [{% if pythonSrcFiles %}
         {
             "name": "Debug Python Tests",
             "type": "debugpy",
@@ -13,5 +13,5 @@
                 "PYTEST_ADDOPTS": "--no-cov"
             }
         }
-    ]
+    {% endif %}]
 }

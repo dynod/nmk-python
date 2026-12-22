@@ -43,7 +43,7 @@ tasks:
       - out
       - py.project
     appendToDeps: build.preprocess
-    if: ${pythonSrcFiles} # Only if python source files are found
+    if: ${pythonHasSourceFiles} # Only if python source files are found
     output:
       - ${pythonRuffFormatStamp}
     input:
@@ -61,7 +61,7 @@ tasks:
     deps:
       - py.format
     appendToDeps: build.preprocess
-    if: ${pythonSrcFiles} # Only if python source files are found
+    if: ${pythonHasSourceFiles} # Only if python source files are found
     output:
       - ${pythonRuffFixStamp}
     input:
@@ -79,7 +79,7 @@ tasks:
     deps:
       - py.fix
     appendToDeps: build.preprocess
-    if: ${pythonSrcFiles} # Only if python source files are found
+    if: ${pythonHasSourceFiles} # Only if python source files are found
     output:
       - ${pythonRuffCheckStamp}
     input:

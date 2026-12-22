@@ -1,4 +1,4 @@
-{% if pythonSrcFiles %}
+{% if pythonPackageBuildEnabled %}
     {# Only for python package #}
     [build-system]
     requires = ["{% if pythonUseUvBuildBackend %}uv_build>=0.9.18,<0.10.0{% else %}setuptools", "setuptools_scm", "wheel{% endif %}"]
@@ -7,7 +7,7 @@
 
 [project]
 name = "{{ pythonPackage }}"
-{% if pythonUseUvBuildBackend or not pythonSrcFiles %}
+{% if pythonUseUvBuildBackend or not pythonPackageBuildEnabled %}
     version = "0.0.0"
 {% else %}
     dynamic = ["version"]
@@ -33,7 +33,7 @@ dev = [{% for req in pythonDevRequirements %}
     "{{ req }}@{{ pythonArchiveRequirements[req] }}",{% endfor %}
 ]
 
-{% if pythonSrcFiles %}
+{% if pythonPackageBuildEnabled %}
     {# Only for python package #}
     {% if pythonUseUvBuildBackend %}
         {# Only for uv build backend #}
@@ -58,7 +58,9 @@ dev = [{% for req in pythonDevRequirements %}
 
     [tool.distutils.bdist_wheel]
     plat-name = "{{ pythonPackagePlatform }}"
+{% endif %}
 
+{% if pythonHasSourceFiles %}
     [tool.pyright]
     include = {{ pythonSrcFolders }}
     typeCheckingMode = "{{ pythonTypeCheckingMode }}"
