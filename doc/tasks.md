@@ -12,7 +12,7 @@ All tasks in this chapter are dependencies of the base [**`setup`**](https://nmk
 
 (py.version)=
 
-### **`py.version`** -- Python version stamping
+### 🐍.🏷 **`py.version`** -- Python version stamping
 
 This task creates/updates the **{ref}`${pythonVersionStamp}<pythonVersionStamp>`** stamp file, only when [${gitVersion}](https://nmk-base.readthedocs.io/en/stable/config.html#gitversion-git-version) has changed. This allows incremental build depending on python version change (i.e. trigger rebuild if only version changed).
 
@@ -37,7 +37,7 @@ The builder is called with the following parameters mapping:
 
 (py.project)=
 
-### **`py.project`** -- Python project file generation
+### 🐍.🧰 **`py.project`** -- Python project file generation
 
 This task generates the **{ref}`${pythonProjectFile}<pythonProjectFile>`** project file.
 
@@ -76,7 +76,7 @@ _<span style="color:orange">Changed in version 1.10.2</span>_ -- previous depend
 
 (py.format)=
 
-#### **`py.format`** -- Python code format
+#### 🐍.💄 **`py.format`** -- Python code format
 
 This task calls **`ruff format`** command to format python code of this project.
 
@@ -85,7 +85,7 @@ This task calls **`ruff format`** command to format python code of this project.
 | builder  | {py:class}`nmk_python.ruff.RuffBuilder`                                                         |
 | input    | {ref}`${pythonSrcFiles}<pythonSrcFiles>` + {ref}`${pythonProjectFile}<pythonProjectFile>` files |
 | output   | {ref}`${pythonRuffFormatStamp}<pythonRuffFormatStamp>` file                                     |
-| if       | {ref}`${pythonSrcFiles}<pythonSrcFiles>` are found                                              |
+| if       | {ref}`${pythonHasSourceFiles}<pythonHasSourceFiles>`                                            |
 
 The builder is called with the following parameters mapping:
 
@@ -98,7 +98,7 @@ The builder is called with the following parameters mapping:
 
 (py.fix)=
 
-#### **`py.fix`** -- Python code fix
+#### 🐍.🔧 **`py.fix`** -- Python code fix
 
 This task calls **`ruff check --fix-only`** command to fix python code of this project.
 
@@ -109,7 +109,7 @@ See {ref}`${pythonAutoFixRules}<pythonAutoFixRules>` config item to define [rule
 | builder  | {py:class}`nmk_python.ruff.RuffBuilder`                                                         |
 | input    | {ref}`${pythonSrcFiles}<pythonSrcFiles>` + {ref}`${pythonProjectFile}<pythonProjectFile>` files |
 | output   | {ref}`${pythonRuffFixStamp}<pythonRuffFixStamp>` file                                           |
-| if       | {ref}`${pythonSrcFiles}<pythonSrcFiles>` are found                                              |
+| if       | {ref}`${pythonHasSourceFiles}<pythonHasSourceFiles>`                                            |
 
 The builder is called with the following parameters mapping:
 
@@ -124,7 +124,7 @@ _<span style="color:green">Added in version 1.2</span>_
 
 (py.analyze)=
 
-#### **`py.analyze`** -- Python code analysis
+#### 🐍.👁 **`py.analyze`** -- Python code analysis
 
 This task calls **`ruff check`** command to analyze python code of this project.
 
@@ -133,7 +133,7 @@ This task calls **`ruff check`** command to analyze python code of this project.
 | builder  | {py:class}`nmk_python.ruff.RuffBuilder`                                                         |
 | input    | {ref}`${pythonSrcFiles}<pythonSrcFiles>` + {ref}`${pythonProjectFile}<pythonProjectFile>` files |
 | output   | {ref}`${pythonRuffCheckStamp}<pythonRuffCheckStamp>` file                                       |
-| if       | {ref}`${pythonSrcFiles}<pythonSrcFiles>` are found                                              |
+| if       | {ref}`${pythonHasSourceFiles}<pythonHasSourceFiles>`                                            |
 
 The builder is called with the following parameters mapping:
 
@@ -154,7 +154,7 @@ _<span style="color:orange">Changed in version 1.10.2</span>_ -- previous depend
 
 (py.deps)=
 
-#### **`py.deps`** -- Generate Python dependencies metadata
+#### 🐍.🔗 **`py.deps`** -- Generate Python dependencies metadata
 
 This task generates the {ref}`${pythonDepsMetadata}<pythonDepsMetadata>` metadata json file, containing all current project dependencies versions (indexed by name).
 
@@ -163,12 +163,12 @@ Dependencies are splitted between **internal** and **external** ones:
 - **internal** dependencies are all ones matching with any pattern defined in {ref}`${pythonLocalDepsPatterns}<pythonLocalDepsPatterns>` (if any)
 - **external** dependencies are all the other ones
 
-| Property | Value/description                                     |
-| -------- | ----------------------------------------------------- |
-| builder  | {py:class}`nmk_python.build.DepsMetadataBuilder`      |
-| input    | {ref}`${pythonProjectFile}<pythonProjectFile>` file   |
-| output   | {ref}`${pythonDepsMetadata}<pythonDepsMetadata>` file |
-| if       | {ref}`${pythonSrcFiles}<pythonSrcFiles>` are found    |
+| Property | Value/description                                              |
+| -------- | -------------------------------------------------------------- |
+| builder  | {py:class}`nmk_python.build.DepsMetadataBuilder`               |
+| input    | {ref}`${pythonProjectFile}<pythonProjectFile>` file            |
+| output   | {ref}`${pythonDepsMetadata}<pythonDepsMetadata>` file          |
+| if       | {ref}`${pythonPackageBuildEnabled}<pythonPackageBuildEnabled>` |
 
 The builder is called with the following parameters mapping:
 
@@ -198,7 +198,7 @@ All tasks in this chapter are dependencies of the base [**`tests`**](https://nmk
 
 (py.tests)=
 
-### **`py.tests`** -- Run Python tests
+### 🐍.🤞 **`py.tests`** -- Run Python tests
 
 This task calls **`pytest`** command to execute python tests.
 
@@ -223,7 +223,7 @@ All tasks in this chapter are dependencies of the base [**`package`**](https://n
 
 (py.build)=
 
-### **`py.build`** -- Build Python wheel
+### 🐍.🔨 **`py.build`** -- Build Python wheel
 
 This task use the python **`build`** module to handle the wheel build.
 
@@ -232,7 +232,7 @@ This task use the python **`build`** module to handle the wheel build.
 | builder  | {py:class}`nmk_python.build.PackageBuilder`                                                     |
 | input    | {ref}`${pythonSrcFiles}<pythonSrcFiles>` + {ref}`${pythonProjectFile}<pythonProjectFile>` files |
 | output   | {ref}`${pythonWheel}<pythonWheel>` file                                                         |
-| if       | {ref}`${pythonSrcFiles}<pythonSrcFiles>` are found                                              |
+| if       | {ref}`${pythonPackageBuildEnabled}<pythonPackageBuildEnabled>`                                  |
 
 The builder is called with the following parameters mapping:
 
@@ -255,7 +255,7 @@ All tasks in this chapter are dependencies of the base [**`install`**](https://n
 
 (py.install)=
 
-### **`py.install`** -- Install Python wheel
+### 🐍.📥 **`py.install`** -- Install Python wheel
 
 This task installs the built python wheel in the project venv.
 
@@ -264,7 +264,7 @@ This task installs the built python wheel in the project venv.
 | builder  | {py:class}`nmk_python.build.Installer`                                                                        |
 | input    | {ref}`${pythonWheel}<pythonWheel>` file                                                                       |
 | output   | [${venvState}](https://nmk-base.readthedocs.io/en/stable/config.html#venvstate-output-requirements-file-name) |
-| if       | {ref}`${pythonSrcFiles}<pythonSrcFiles>` are found                                                            |
+| if       | {ref}`${pythonPackageBuildEnabled}<pythonPackageBuildEnabled>`                                                |
 
 The builder is called with the following parameters mapping:
 
@@ -283,11 +283,11 @@ All tasks in this chapter are dependencies of the base [**`clean`**](https://nmk
 
 (py.uninstall)=
 
-### **`py.uninstall`** -- Uninstall Python wheel
+### 🧹.🐍 **`py.uninstall`** -- Uninstall Python wheel
 
 This task uninstalls the built python wheel from the project venv, and restore it in editable mode.
 
-| Property | Value/description                                  |
-| -------- | -------------------------------------------------- |
-| builder  | {py:class}`nmk_python.build.Uninstaller`           |
-| if       | {ref}`${pythonSrcFiles}<pythonSrcFiles>` are found |
+| Property | Value/description                                              |
+| -------- | -------------------------------------------------------------- |
+| builder  | {py:class}`nmk_python.build.Uninstaller`                       |
+| if       | {ref}`${pythonPackageBuildEnabled}<pythonPackageBuildEnabled>` |

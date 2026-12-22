@@ -63,6 +63,9 @@ config:
     - "*.pyc"
     - __pycache__
 
+  # Toggle python package build (default if source files were found)
+  pythonPackageBuildEnabled: ${pythonHasSourceFiles}
+
   # Additional github publish step: publish on pypi.org
   githubPublishSteps:
     - name: Publish package on pypi.org
@@ -71,6 +74,7 @@ config:
         user: __token__
         password: ${{ secrets.pypi_password }}
         packages_dir: ${r!pythonBuildDir}/wheel_dist
+      __if__: ${pythonPackageBuildEnabled}
 
   # Type checking mode for Pyright; may be off, basic, standard, strict
   pythonTypeCheckingMode: strict
@@ -108,7 +112,7 @@ tasks:
     deps:
       - py.project
     appendToDeps: build.compile
-    if: ${pythonSrcFiles} # Only if python source files are found
+    if: ${pythonPackageBuildEnabled} # Only if build enabled
     output:
       - ${pythonDepsMetadata}
     input:
@@ -129,7 +133,7 @@ tasks:
       - py.format
       - py.analyze
     appendToDeps: package
-    if: ${pythonSrcFiles} # Only if python source files are found
+    if: ${pythonPackageBuildEnabled} # Only if build enabled
     output:
       - ${pythonWheel}
     input:
@@ -151,7 +155,7 @@ tasks:
     deps:
       - py.build
     appendToDeps: install
-    if: ${pythonSrcFiles} # Only if python source files are found
+    if: ${pythonPackageBuildEnabled} # Only if build enabled
     input: ${pythonWheel}
     output:
       - ${ROOTDIR}/${venvName}
@@ -168,4 +172,4 @@ tasks:
     appendToDeps:
       - clean
     builder: nmk_python.build.Uninstaller
-    if: ${pythonSrcFiles} # Only if python source files are found
+    if: ${pythonPackageBuildEnabled} # Only if build enabled

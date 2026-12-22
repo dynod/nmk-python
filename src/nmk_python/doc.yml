@@ -1,25 +1,46 @@
 # Python doc customization
 config:
-    # List of extensions to be enabled in sphinx config
-    docExtensions:
-        - autoapi.extension
+  # Toggle python API doc build (default if source files were found)
+  pythonDocEnabled: ${pythonHasSourceFiles}
 
-    # Additional venv dependencies (sphinx plugins)
-    docExtensionsVenvDeps:
-        - sphinx-autoapi
+  # Enable autoapi extension only for python packages
+  pythonDocExtensions:
+    __resolver__: nmk_base.resolvers.MultiListChoiceResolver
+    params:
+      key: ${pythonDocEnabled}
+      choices:
+        True:
+          - autoapi.extension
+      default: []
+  pythonDocExtensionsVenvDeps:
+    __resolver__: nmk_base.resolvers.MultiListChoiceResolver
+    params:
+      key: ${pythonDocEnabled}
+      choices:
+        True:
+          - sphinx-autoapi
+      default: []
 
-    # Extra doc config for api doc
-    docExtraConfig:
-        autoapi_dirs: ["../${r!sourceDir}"] # Location for source files
-        autoapi_ignore:
-            - "*tests*"     # Don't document tests module
-            - "*templates*" # Don't document templates subpackages
-        autoapi_options: # Default options for generated API:
-            - "members"             # - Documented public members
-            - "undoc-members"       # - Undocumented public members
-            - "show-inheritance"    # - Class inheritance
-            - "show-module-summary" # - Module summary
+  # List of extensions to be enabled in sphinx config
+  docExtensions:
+    - ${pythonDocExtensions}
 
-    # Trigger doc rebuild if python files are updated
-    docInputs:
-        - ${pythonFoundSrcFiles}
+  # Additional venv dependencies (sphinx plugins)
+  docExtensionsVenvDeps:
+    - ${pythonDocExtensionsVenvDeps}
+
+  # Extra doc config for api doc
+  docExtraConfig:
+    autoapi_dirs: ["../${r!sourceDir}"] # Location for source files
+    autoapi_ignore:
+      - "*tests*" # Don't document tests module
+      - "*templates*" # Don't document templates subpackages
+    autoapi_options: # Default options for generated API:
+      - "members" # - Documented public members
+      - "undoc-members" # - Undocumented public members
+      - "show-inheritance" # - Class inheritance
+      - "show-module-summary" # - Module summary
+
+  # Trigger doc rebuild if python files are updated
+  docInputs:
+    - ${pythonFoundSrcFiles}

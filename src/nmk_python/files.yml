@@ -26,5 +26,11 @@ config:
     - ${pythonTestSrcFiles}
     - ${pythonGeneratedSrcFiles}
 
+  # Boolean check if current project has python source files
+  pythonHasSourceFiles:
+    __resolver__: nmk_python.files.FilesListChecker
+    params:
+      files: ${pythonSrcFiles}
+
   # State if using uv build backend (experimental)
   pythonUseUvBuildBackend: false

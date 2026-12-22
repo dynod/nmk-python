@@ -10,6 +10,29 @@ The fully detailed changelog is also available on [Github](https://github.com/dy
 
 ---
 
+## Release 2.3
+
+### Config and tasks updates
+
+- Added boolean flag items:
+  - **{ref}`${pythonHasSourceFiles}<pythonHasSourceFiles>`**: set to `true` as soon as python source files are detected in the project.<br>
+    Now used as enablement condition for following tasks:
+    - **{ref}`py.format<py.format>`**
+    - **{ref}`py.fix<py.fix>`**
+    - **{ref}`py.analyze<py.analyze>`**
+  - **{ref}`${pythonPackageBuildEnabled}<pythonPackageBuildEnabled>`**: copy by default **{ref}`${pythonHasSourceFiles}<pythonHasSourceFiles>`** value.<br>
+    Now used as enablement condition for following tasks:
+    - **{ref}`py.deps<py.deps>`**
+    - **{ref}`py.build<py.build>`**
+    - **{ref}`py.install<py.install>`**
+    - **{ref}`py.uninstall<py.uninstall>`**
+  - **{ref}`${pythonDocEnabled}<pythonDocEnabled>`**: copy by default **{ref}`${pythonHasSourceFiles}<pythonHasSourceFiles>`** value.<br>
+    Now used as enablement condition to trigger automatic python API doc generation, through following new items:
+    - **{ref}`${pythonDocExtensions}<pythonDocExtensions>`**: extra Sphinx enabled extensions
+    - **{ref}`${pythonDocExtensionsVenvDeps}<pythonDocExtensionsVenvDeps>`**: extra venv dependencies
+
+---
+
 ## Release 2.2
 
 ### Dependencies updates
