@@ -18,7 +18,7 @@ authors = [
 maintainers = [
     {name="{{ projectAuthor }}"},
 ]
-readme = {file = "README.md", content-type = "text/markdown"}
+readme = {file = "{{ projectReadme }}", content-type = "text/markdown"}
 requires-python = ">={{ pythonMinVersion }}"
 classifiers = [{% for ver in pythonSupportedVersions %}
     "Programming Language :: Python :: {{ ver }}",{% endfor %}
@@ -26,6 +26,30 @@ classifiers = [{% for ver in pythonSupportedVersions %}
 dependencies = [{% for req in pythonPackageRequirements %}
     "{{ req }}",{% endfor %}
 ]
+{% if projectDescription %}
+    description = "{{ projectDescription }}"
+{% endif %}
+{% if projectLicenseIsStandard %}
+    license = "{{ projectLicense }}"
+{% elif projectLicense %}
+    license-files = [ "{{ projectLicenseFile }}" ]
+{% endif %}
+
+{% if projectHomePage or projectRepository or projectIssuesTracker or projectDocumentation %}
+    [project.urls]
+    {% if projectDocumentation %}
+        Documentation = "{{ projectDocumentation }}"
+    {% endif %}
+    {% if projectHomePage %}
+        Homepage = "{{ projectHomePage }}"
+    {% endif %}
+    {% if projectRepository %}
+        Repository = "{{ projectRepository }}"
+    {% endif %}
+    {% if projectIssuesTracker %}
+        Issues = "{{ projectIssuesTracker }}"
+    {% endif %}
+{% endif %}
 
 [dependency-groups]
 dev = [{% for req in pythonDevRequirements %}

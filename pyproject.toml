@@ -36,6 +36,7 @@ dependencies = [
     "psutil",
 ]
 description = "Python plugin for nmk build system"
+license = "MIT"
 
 [[project.authors]]
 name = "The dynod project"
@@ -46,9 +47,6 @@ name = "The dynod project"
 [project.readme]
 file = "README.md"
 content-type = "text/markdown"
-
-[project.license]
-text = "MIT License"
 
 [project.urls]
 Homepage = "https://github.com/dynod/nmk-python"
