@@ -5,6 +5,7 @@ Python package build module
 import importlib.metadata
 import json
 import os
+import platform
 import shutil
 from fnmatch import fnmatch
 from pathlib import Path
@@ -210,9 +211,10 @@ class PythonArchiveDepsResolver(NmkDictConfigResolver):
         return out
 
 
-# Internal/external dependencies keys
+# All dependencies keys
 _INTERNAL_DEPS_KEY = "internal"
 _EXTERNAL_DEPS_KEY = "external"
+_PYTHON_DEPS_KEY = "python"
 
 
 # Normalization implementation
@@ -282,6 +284,7 @@ class DepsMetadataBuilder(NmkTaskBuilder):
         self.main_output.write_text(
             json.dumps(
                 {
+                    _PYTHON_DEPS_KEY: platform.python_version(),
                     _EXTERNAL_DEPS_KEY: {k: output_data[_EXTERNAL_DEPS_KEY][k] for k in sorted(output_data[_EXTERNAL_DEPS_KEY])},
                     _INTERNAL_DEPS_KEY: {k: output_data[_INTERNAL_DEPS_KEY][k] for k in sorted(output_data[_INTERNAL_DEPS_KEY])},
                 },

@@ -158,10 +158,11 @@ _<span style="color:orange">Changed in version 1.10.2</span>_ -- previous depend
 
 This task generates the {ref}`${pythonDepsMetadata}<pythonDepsMetadata>` metadata json file, containing all current project dependencies versions (indexed by name).
 
-Dependencies are splitted between **internal** and **external** ones:
+Dependencies are gathered among the following keys:
 
-- **internal** dependencies are all ones matching with any pattern defined in {ref}`${pythonLocalDepsPatterns}<pythonLocalDepsPatterns>` (if any)
-- **external** dependencies are all the other ones
+- **python**: current python version string -- _<span style="color:green">Added in version 2.3.1</span>_
+- **internal**: all dependencies matching with any pattern defined in {ref}`${pythonLocalDepsPatterns}<pythonLocalDepsPatterns>` (if any)
+- **external**: all the other dependencies
 
 | Property | Value/description                                              |
 | -------- | -------------------------------------------------------------- |
