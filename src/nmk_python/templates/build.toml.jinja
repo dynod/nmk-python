@@ -31,7 +31,7 @@ dependencies = [{% for req in pythonPackageRequirements %}
 {% endif %}
 {% if projectLicenseIsStandard %}
     license = "{{ projectLicense }}"
-{% elif projectLicense %}
+{% elif projectLicenseFile %}
     license-files = [ "{{ projectLicenseFile }}" ]
 {% endif %}
 
