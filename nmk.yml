@@ -15,6 +15,9 @@ path:
   - src
 
 config:
+  # Project description
+  projectDescription: Python plugin for nmk build system
+
   # Nmk dependencies
   pythonPackageRequirements:
     - nmk-base>=2.1.0
@@ -35,7 +38,6 @@ config:
   # Extra project data
   pythonProjectFileItems:
     project:
-      description: Python plugin for nmk build system
       entry-points:
         buildenv_template: # buildenv templates
           nmk.python: nmk_python._buildenv.template:NmkPythonProjectTemplate
@@ -51,3 +53,5 @@ config:
   # Github issues logged in nmk project
   githubIssuesRepo: nmk
   githubIssuesLabel: "plugin:python"
+
+  projectLicenseFileExists: true
